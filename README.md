@@ -11,3 +11,8 @@ Jak były ułożone bufory na prototypie, od góry:
 
 
 Gniazdo DB na lewej keawędzi - płytka 63mm w pionie, 56 w poziomie
+
+Stabilizatory:
+- AP2114H-3.3TRG1
+- SPX1117M3-L-3-3/TR
+
