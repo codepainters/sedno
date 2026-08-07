@@ -526,6 +526,7 @@
       "netlist": "",
       "plot": "",
       "specctra_dsn": "",
+      "step": "",
       "vrml": ""
     },
     "page_layout_descr_file": ""
@@ -648,7 +649,7 @@
         "uuid": "a6b336ca-5feb-426d-b0fd-1429046a02a8"
       }
     ],
-    "used_designators": "SW1,U1-11,Q1,R1-16,JP1-2,J1-4,J6,D1-8,C1-12,BT1,#PWR1-41",
+    "used_designators": "SW1,U1-11,Q1,R1-16,JP1-2,J1-6,D1-9,C1-12,BT1,#PWR1-44",
     "variants": []
   },
   "sheets": [
