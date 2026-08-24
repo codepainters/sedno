@@ -498,12 +498,12 @@
       "missing_power_pin": "error",
       "missing_unit": "warning",
       "multiple_net_names": "warning",
-      "net_not_bus_member": "warning",
+      "net_not_bus_member": "ignore",
       "no_connect_connected": "warning",
       "no_connect_dangling": "warning",
       "pin_not_connected": "error",
       "pin_not_driven": "error",
-      "pin_to_pin": "warning",
+      "pin_to_pin": "error",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
       "similar_label_and_power": "warning",
@@ -513,7 +513,7 @@
       "single_global_label": "ignore",
       "stacked_pin_name": "warning",
       "unannotated": "error",
-      "unconnected_wire_endpoint": "warning",
+      "unconnected_wire_endpoint": "ignore",
       "undefined_netclass": "error",
       "unit_value_mismatch": "error",
       "unresolved_variable": "error",
@@ -686,7 +686,7 @@
         "uuid": "a6b336ca-5feb-426d-b0fd-1429046a02a8"
       }
     ],
-    "used_designators": "SW1,U1-11,Q1,R1-18,JP1-2,J1-6,D1-9,C1-12,BT1,#PWR1-51",
+    "used_designators": "#FLG1-4,SW1,U1-11,Q1,R1-18,JP1-2,J1-6,D1-9,C1-12,BT1,#PWR1-51",
     "variants": []
   },
   "sheets": [
