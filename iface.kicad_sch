@@ -3164,6 +3164,12 @@
 		(uuid "0d0d40b6-a3ac-4c53-9d1f-ee0789117a5d")
 	)
 	(junction
+		(at 254 152.4)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1f180c73-e1b8-4533-a763-15e610f297ec")
+	)
+	(junction
 		(at 220.98 142.24)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3174,6 +3180,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3f6f03d8-94a0-4d28-a92b-bf05fd446ec7")
+	)
+	(junction
+		(at 254 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "56691d51-469c-4283-a494-48bb0e43414f")
 	)
 	(junction
 		(at 229.87 152.4)
@@ -3613,6 +3625,16 @@
 	)
 	(wire
 		(pts
+			(xy 261.62 152.4) (xy 254 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "110a0289-f7d7-4cb4-bde0-caf97eac3c0a")
+	)
+	(wire
+		(pts
 			(xy 105.41 156.21) (xy 105.41 157.48)
 		)
 		(stroke
@@ -3853,6 +3875,16 @@
 	)
 	(wire
 		(pts
+			(xy 254 142.24) (xy 254 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "397772ed-49e0-4234-b739-13ebd7b7c70e")
+	)
+	(wire
+		(pts
 			(xy 83.82 74.93) (xy 83.82 67.31)
 		)
 		(stroke
@@ -4000,6 +4032,16 @@
 			(type default)
 		)
 		(uuid "5edcbd75-dede-44d8-9394-282f903dd089")
+	)
+	(wire
+		(pts
+			(xy 261.62 143.51) (xy 261.62 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "608bdade-d4bc-4c54-bf2c-170b7506bd85")
 	)
 	(bus
 		(pts
@@ -4343,6 +4385,16 @@
 	)
 	(wire
 		(pts
+			(xy 254 142.24) (xy 251.46 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98984997-6acd-4af9-8822-57b924605c37")
+	)
+	(wire
+		(pts
 			(xy 107.95 124.46) (xy 115.57 124.46)
 		)
 		(stroke
@@ -4390,6 +4442,16 @@
 			(type default)
 		)
 		(uuid "a07891d9-01ea-437e-a9fa-4bce401654a4")
+	)
+	(wire
+		(pts
+			(xy 261.62 142.24) (xy 254 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a0fa605e-a14a-464d-8d08-d20745f94aba")
 	)
 	(wire
 		(pts
@@ -4443,6 +4505,16 @@
 	)
 	(wire
 		(pts
+			(xy 261.62 151.13) (xy 261.62 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b553e163-0808-47d5-bb5f-4bc842636a2a")
+	)
+	(wire
+		(pts
 			(xy 120.65 87.63) (xy 120.65 78.74)
 		)
 		(stroke
@@ -4480,6 +4552,16 @@
 			(type default)
 		)
 		(uuid "bffc2a11-2aa5-4c2e-bf48-ece0ca36feb8")
+	)
+	(wire
+		(pts
+			(xy 254 152.4) (xy 254 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c04097b5-b24b-4cf3-9c28-603fc22c75d5")
 	)
 	(wire
 		(pts
@@ -4740,6 +4822,26 @@
 			(type default)
 		)
 		(uuid "f465b7b4-f217-4602-941b-2f3c37a1d61e")
+	)
+	(wire
+		(pts
+			(xy 251.46 140.97) (xy 251.46 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f5574e7e-d670-42d6-a69f-71d34501dcad")
+	)
+	(wire
+		(pts
+			(xy 254 151.13) (xy 254 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f6183686-6ff6-4e80-beee-adada0f525cb")
 	)
 	(wire
 		(pts
@@ -5651,6 +5753,86 @@
 			(project "sedno"
 				(path "/a6b336ca-5feb-426d-b0fd-1429046a02a8/eab887fa-33bb-40fd-a8ac-81c33e494597"
 					(reference "#PWR07")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 261.62 147.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "04b3c599-4704-45ba-9214-73b1d5317bc9")
+		(property "Reference" "C5"
+			(at 261.62 135.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 261.62 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+			(at 262.5852 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 261.62 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 261.62 147.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "29898d9f-2aaa-46f2-b1be-13c970afd7c4")
+		)
+		(pin "1"
+			(uuid "7d30a1f6-596c-464a-8539-f39c0bba86ca")
+		)
+		(instances
+			(project "sedno"
+				(path "/a6b336ca-5feb-426d-b0fd-1429046a02a8/eab887fa-33bb-40fd-a8ac-81c33e494597"
+					(reference "C5")
 					(unit 1)
 				)
 			)
@@ -6648,6 +6830,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:VCC")
+		(at 251.46 140.97 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "529d93e4-74d2-44ae-ae65-491306a0370d")
+		(property "Reference" "#PWR051"
+			(at 251.46 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VCC"
+			(at 251.46 137.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 251.46 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 251.46 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a8d64676-23f0-4b5c-affc-1894240749ba")
+		)
+		(instances
+			(project "sedno"
+				(path "/a6b336ca-5feb-426d-b0fd-1429046a02a8/eab887fa-33bb-40fd-a8ac-81c33e494597"
+					(reference "#PWR051")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 220.98 147.32 0)
 		(unit 1)
@@ -7540,6 +7799,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 254 153.67 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8d98ae88-63d6-45b3-87f3-3d3b2da333c6")
+		(property "Reference" "#PWR034"
+			(at 254 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 254 157.734 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 254 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 254 153.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "57f830e0-36ae-4452-9453-5364628978d3")
+		)
+		(instances
+			(project "sedno"
+				(path "/a6b336ca-5feb-426d-b0fd-1429046a02a8/eab887fa-33bb-40fd-a8ac-81c33e494597"
+					(reference "#PWR034")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:VCC")
 		(at 125.73 46.99 0)
 		(unit 1)
@@ -7816,6 +8152,86 @@
 			(project "sedno"
 				(path "/a6b336ca-5feb-426d-b0fd-1429046a02a8/eab887fa-33bb-40fd-a8ac-81c33e494597"
 					(reference "R18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 254 147.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9d9b53a4-7113-45ed-af3e-36c5b4c5b91e")
+		(property "Reference" "C4"
+			(at 254 135.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 254 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+			(at 254.9652 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 254 147.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "b0f174bf-f4ce-41bb-a7fa-4004e296d0a5")
+		)
+		(pin "1"
+			(uuid "95b8675b-49e0-4689-b4be-a0f31a662009")
+		)
+		(instances
+			(project "sedno"
+				(path "/a6b336ca-5feb-426d-b0fd-1429046a02a8/eab887fa-33bb-40fd-a8ac-81c33e494597"
+					(reference "C4")
 					(unit 1)
 				)
 			)
