@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="50.2mm"
+   height="10.0mm"
+   viewBox="0 0 50.2 10.0"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.2 (ebf0e940d0, 2025-05-08)"
+   sodipodi:docname="sedno.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="6.2359708"
+     inkscape:cx="82.425017"
+     inkscape:cy="34.87829"
+     inkscape:window-width="2048"
+     inkscape:window-height="1084"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g4"
+     showguides="true"
+     showgrid="false"
+     inkscape:export-bgcolor="#ffffffff" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="F.SilkS"
+     inkscape:groupmode="layer"
+     id="g4">
+    <g
+       id="g1"
+       transform="matrix(0.44084362,0,0,0.42887727,-46.504967,-67.393451)"
+       style="stroke-width:1.37988361;stroke-dasharray:none">
+      <path
+         id="path14-3"
+         style="font-size:19.7291px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell, @wght=800';font-variation-settings:'wght' 800;text-align:center;text-anchor:middle;fill:none;stroke:#000000;stroke-width:1.37988361;stroke-dasharray:none;stroke-opacity:1"
+         d="m 168.76941,178.09908 c 4.28122,0 7.12221,-2.84099 7.12221,-7.12221 0,-4.18257 -2.76208,-6.96437 -6.90519,-6.96437 -4.24175,0 -7.06302,2.86072 -7.06302,7.16166 0,4.16284 2.74235,6.92492 6.846,6.92492 z m 0.21702,-2.99882 c -2.11101,0 -3.47232,-1.61779 -3.47232,-4.12339 0,-2.40695 1.28239,-3.96554 3.2553,-3.96554 2.15047,0 3.53151,1.63751 3.53151,4.16283 0,2.38723 -1.30212,3.9261 -3.31449,3.9261 z"
+         inkscape:export-filename="path14-3.png"
+         inkscape:export-xdpi="100"
+         inkscape:export-ydpi="100" />
+      <path
+         style="font-size:19.7291px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell, @wght=800';font-variation-settings:'wght' 800;text-align:center;text-anchor:middle;fill:none;stroke:#000000;stroke-width:1.37988361;stroke-dasharray:none;stroke-opacity:1"
+         d="m 147.04767,178.09904 h 3.23557 l -0.17756,-9.53986 v 0 l 5.85954,9.53986 h 3.82745 v -14.08652 h -3.27503 l -0.0395,9.90522 v 0 l -5.52415,-9.90522 h -3.90636 z"
+         id="path13-7"
+         sodipodi:nodetypes="ccccccccccccc" />
+      <path
+         id="path11-5"
+         style="font-size:19.7291px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell, @wght=800';font-variation-settings:'wght' 800;text-align:center;text-anchor:middle;fill:none;stroke:#000000;stroke-width:1.37988361;stroke-dasharray:none;stroke-opacity:1"
+         d="m 132.25085,178.09903 h 4.87309 c 4.69552,0 7.79299,-2.90255 7.79299,-7.32742 0,-4.24219 -2.80153,-6.75909 -7.53652,-6.75909 h -5.12956 z m 3.35395,-3.02434 v -8.03783 h 1.57832 c 2.62397,0 4.18257,1.54261 4.18257,4.14069 0,2.51691 -1.3613,3.89714 -3.84717,3.89714 z" />
+      <path
+         style="font-size:19.7291px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell, @wght=800';font-variation-settings:'wght' 800;text-align:center;text-anchor:middle;fill:none;stroke:#000000;stroke-width:1.37988361;stroke-dasharray:none;stroke-opacity:1"
+         d="m 119.75981,178.09903 h 9.82509 v -3.19608 h -6.41195 v -2.4464 h 5.85954 v -2.99883 h -5.85954 v -2.24911 h 6.41195 v -3.19609 h -9.82509 z"
+         id="path10-9" />
+      <path
+         style="font-size:19.7291px;line-height:1.25;font-family:Cantarell;-inkscape-font-specification:'Cantarell, @wght=800';font-variation-settings:'wght' 800;text-align:center;text-anchor:middle;fill:none;stroke:#000000;stroke-width:1.37988361;stroke-dasharray:none;stroke-opacity:1"
+         d="m 111.83701,178.11342 c 3.8625,0 5.96124,-1.96113 5.96124,-6.06409 0,-6.5748 -7.11763,-4.28876 -7.1402,-7.90038 -0.006,-1.03308 0.78661,-2.3717 2.22855,-2.32927 h 63.00502 v -3.29159 h -62.81609 c -3.19367,0 -6.21358,1.22535 -6.21358,5.35782 0,6.96616 6.87344,4.58544 7.15821,8.14686 0.13991,1.74979 -0.50246,2.87018 -1.90891,2.87018 h -5.2493 v 3.19608 l 4.97506,0.0144 z"
+         id="text1-3-2"
+         sodipodi:nodetypes="ssccccsssscccs" />
+    </g>
+  </g>
+</svg>
