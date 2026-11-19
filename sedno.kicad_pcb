@@ -13535,15 +13535,15 @@
 			(uuid "f5f28bf8-73a3-49fe-864d-cd5fc2b124a0")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Dsub.3dshapes/DSUB-25_Pins_EdgeMount_P2.77mm.step"
+		(model "${KIPRJMOD}/3d/db25.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 135.382 -7.493 -0.6858)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -90 -0 -0)
 			)
 		)
 	)
