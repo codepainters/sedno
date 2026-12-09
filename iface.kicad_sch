@@ -7006,7 +7006,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC1G04"
+		(property "Value" "74HCT1G04"
 			(at 130.556 86.868 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7253,7 +7253,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC1G04"
+		(property "Value" "74HCT1G04"
 			(at 88.9 163.7598 0)
 			(show_name no)
 			(do_not_autoplace no)

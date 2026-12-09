@@ -90,7 +90,7 @@
 		(capping no)
 		(filling no)
 		(pcbplotparams
-			(layerselection 0x00000000_00000000_55555555_5755f5ff)
+			(layerselection 0x00000000_00000000_55555555_55557550)
 			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
 			(disableapertmacros no)
 			(usegerberextensions no)
@@ -119,9 +119,9 @@
 			(sketchdnponfab yes)
 			(crossoutdnponfab yes)
 			(subtractmaskfromsilk no)
-			(outputformat 1)
+			(outputformat 4)
 			(mirror no)
-			(drillshape 1)
+			(drillshape 0)
 			(scaleselection 1)
 			(outputdirectory "")
 		)
@@ -700,18 +700,6 @@
 			(uuid "38404faf-a5df-4aa9-8745-52b4af0ab542")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.00mm.3dshapes/PinSocket_1x02_P2.00mm_Vertical.step"
-			(hide yes)
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
 		(layer "F.Cu")
@@ -2356,7 +2344,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC1G04"
+		(property "Value" "74HCT1G04"
 			(at 0 2.9 0)
 			(layer "F.Fab")
 			(uuid "ebb07eb1-fa5e-440e-9edb-ba9b9654bcdd")
@@ -2998,7 +2986,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr smd)
+		(attr smd exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.254724 0.5225)
@@ -3259,7 +3247,7 @@
 				)
 			)
 		)
-		(property "Value" "74LVC1G04"
+		(property "Value" "74HCT1G04"
 			(at 0 2.9 0)
 			(layer "F.Fab")
 			(uuid "17f742ea-7079-467d-90d5-3f03495b66ee")
@@ -4702,7 +4690,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr smd)
+		(attr smd exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -4.51 -1.65)
@@ -5306,7 +5294,7 @@
 				(pins "1" "2")
 			)
 		)
-		(attr smd)
+		(attr smd exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -0.254724 0.5225)
@@ -9807,18 +9795,6 @@
 			(uuid "d55bf107-4ee6-4a06-892f-66e068ff1721")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.00mm.3dshapes/PinSocket_1x02_P2.00mm_Vertical.step"
-			(hide yes)
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 		(layer "F.Cu")
@@ -10537,7 +10513,7 @@
 				)
 			)
 		)
-		(attr smd allow_soldermask_bridges)
+		(attr smd exclude_from_bom allow_soldermask_bridges)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -4.47 -2.65)
@@ -11168,18 +11144,6 @@
 			(uuid "98a27689-b1eb-41ee-b67b-94e680eab5cc")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.00mm.3dshapes/PinSocket_1x03_P2.00mm_Vertical.step"
-			(hide yes)
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
 	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 		(layer "F.Cu")
@@ -13287,7 +13251,7 @@
 		(pad "1" smd roundrect
 			(at -16.62 0 90)
 			(size 1.846667 3.48)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/PB3")
 			(pinfunction "1_1")
@@ -13297,7 +13261,7 @@
 		(pad "2" smd roundrect
 			(at -13.85 0 90)
 			(size 1.846667 3.48)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/PB2")
 			(pinfunction "2_2")
@@ -13307,7 +13271,7 @@
 		(pad "3" smd roundrect
 			(at -11.08 0 90)
 			(size 1.846667 3.48)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/PB5")
 			(pinfunction "3_3")
@@ -13317,7 +13281,7 @@
 		(pad "4" smd roundrect
 			(at -8.31 0 90)
 			(size 1.846667 3.48)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/PB6")
 			(pinfunction "4_4")
@@ -13327,7 +13291,7 @@
 		(pad "5" smd roundrect
 			(at -5.54 0 90)
 			(size 1.846667 3.48)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/PA4")
 			(pinfunction "5_5")
@@ -13337,7 +13301,7 @@
 		(pad "6" smd roundrect
 			(at -2.77 0 90)
 			(size 1.846667 3.48)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/PA2")
 			(pinfunction "6_6")
@@ -13347,7 +13311,7 @@
 		(pad "7" smd roundrect
 			(at 0 0 90)
 			(size 1.846667 3.48)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/PC5{slash}IBFA")
 			(pinfunction "7_7")
@@ -13357,7 +13321,7 @@
 		(pad "8" smd roundrect
 			(at 2.77 0 90)
 			(size 1.846667 3.48)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/PC2{slash}~{ACKB}")
 			(pinfunction "8_8")
@@ -13367,7 +13331,7 @@
 		(pad "9" smd roundrect
 			(at 5.54 0 90)
 			(size 1.846667 3.48)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.135379)
 			(net "unconnected-(J1-Pad9)")
 			(pinfunction "9_9")
@@ -13377,7 +13341,7 @@
 		(pad "10" smd roundrect
 			(at 8.31 0 90)
 			(size 1.846667 3.48)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/PA0")
 			(pinfunction "10_10")
@@ -13387,7 +13351,7 @@
 		(pad "11" smd roundrect
 			(at 11.08 0 90)
 			(size 1.846667 3.48)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.135379)
 			(net "unconnected-(J1-Pad11)")
 			(pinfunction "11_11")
@@ -13397,7 +13361,7 @@
 		(pad "12" smd roundrect
 			(at 13.85 0 90)
 			(size 1.846667 3.48)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/RESIN")
 			(pinfunction "12_12")
@@ -13407,7 +13371,7 @@
 		(pad "13" smd roundrect
 			(at 16.62 0 90)
 			(size 1.846667 3.48)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.135379)
 			(net "GND")
 			(pinfunction "13_13")
@@ -13417,7 +13381,7 @@
 		(pad "14" smd roundrect
 			(at -15.235 0 90)
 			(size 1.846667 3.48)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/PB0")
 			(pinfunction "P14_14")
@@ -13427,7 +13391,7 @@
 		(pad "15" smd roundrect
 			(at -12.465 0 90)
 			(size 1.846667 3.48)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/PB1")
 			(pinfunction "P15_15")
@@ -13437,7 +13401,7 @@
 		(pad "16" smd roundrect
 			(at -9.695 0 90)
 			(size 1.846667 3.48)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/PB4")
 			(pinfunction "P16_16")
@@ -13447,7 +13411,7 @@
 		(pad "17" smd roundrect
 			(at -6.925 0 90)
 			(size 1.846667 3.48)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/PB7")
 			(pinfunction "P17_17")
@@ -13457,7 +13421,7 @@
 		(pad "18" smd roundrect
 			(at -4.155 0 90)
 			(size 1.846667 3.48)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/PA6")
 			(pinfunction "P18_18")
@@ -13467,7 +13431,7 @@
 		(pad "19" smd roundrect
 			(at -1.385 0 90)
 			(size 1.846667 3.48)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/PA7")
 			(pinfunction "P19_19")
@@ -13477,7 +13441,7 @@
 		(pad "20" smd roundrect
 			(at 1.385 0 90)
 			(size 1.846667 3.48)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/PA5")
 			(pinfunction "P20_20")
@@ -13487,7 +13451,7 @@
 		(pad "21" smd roundrect
 			(at 4.155 0 90)
 			(size 1.846667 3.48)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/PC4{slash}~{STBA}")
 			(pinfunction "P21_21")
@@ -13497,7 +13461,7 @@
 		(pad "22" smd roundrect
 			(at 6.925 0 90)
 			(size 1.846667 3.48)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/PA3")
 			(pinfunction "P22_22")
@@ -13507,7 +13471,7 @@
 		(pad "23" smd roundrect
 			(at 9.695 0 90)
 			(size 1.846667 3.48)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/PA1")
 			(pinfunction "P23_23")
@@ -13517,7 +13481,7 @@
 		(pad "24" smd roundrect
 			(at 12.465 0 90)
 			(size 1.846667 3.48)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.135379)
 			(net "/Interface/PC1{slash}~{OBFB}")
 			(pinfunction "P24_24")
@@ -13527,7 +13491,7 @@
 		(pad "25" smd roundrect
 			(at 15.235 0 90)
 			(size 1.846667 3.48)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(roundrect_rratio 0.135379)
 			(net "+5V")
 			(pinfunction "P25_25")
