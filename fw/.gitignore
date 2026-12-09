@@ -1,0 +1,6 @@
+.idea
+target
+.embuild/
+sdkconfig
+sdkconfig.old
+*.bin

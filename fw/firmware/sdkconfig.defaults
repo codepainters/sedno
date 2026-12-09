@@ -1,0 +1,33 @@
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_FREERTOS_HZ=1000
+
+# USB data lines aren't connected and GPIO19 is O_STRB: console stays on UART0.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+CONFIG_ESP_PHY_ENABLE_USB=n
+
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+CONFIG_PTHREAD_TASK_STACK_SIZE_DEFAULT=4096
+
+# The FDC task spins on core 1 for the length of a transfer.
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1=n
+
+CONFIG_FATFS_LFN_HEAP=y
+CONFIG_FATFS_MAX_LFN=255
+
+# Everything except the FDC task stays on core 0.
+CONFIG_ESP_WIFI_TASK_PINNED_TO_CORE_0=y
+CONFIG_LWIP_TCPIP_TASK_AFFINITY_CPU0=y
+CONFIG_ESP_MAIN_TASK_AFFINITY_CPU0=y
+
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
+
+# The name sent in DHCP requests (shown by routers), same as the mDNS name.
+CONFIG_LWIP_LOCAL_HOSTNAME="sedno"
+
+# A firmware installed from the card boots on probation: if it fails before
+# marking itself valid, the bootloader returns to the previous slot.
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y

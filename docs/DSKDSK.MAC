@@ -1,0 +1,1053 @@
+          ;********************************************************
+          ;MERITUM II Disk Subsystem
+          ;Communication & basic disk I/O routines resident
+          ;in disk computer.
+          ;********************************************************
+;by: Slawomir Piekoszewski
+          ;    ul.Strzemieszycka 302
+          ;    41-304 DABROWA GORNICZA
+          ;--------------------------------------------------------
+          ;    P.P.Z. I T M
+          ;    Polish - American Enterprise
+          ;    ul.Drozdow 17 b        (?)
+          ;    40-530 KATOWICE
+          ;    P O L A N D
+          ;    phone: 51-04-09
+          ;********************************************************
+          ;January, 1985, Dabrowa Gornicza
+          ;********************************************************
+          ;MERITUM II CP/M 2.2 disk file 'DSKDSK.MAC'
+          ;********************************************************
+          ;
+          ;Input/Output ports configuration
+PORTA   EQU   0          ;8255 port A address
+PORTB   EQU   1          ;8255 port B address
+PORTC   EQU   2          ;8255 port C address
+CNT55   EQU   3          ;8255 Control Register address
+FDCSTS  EQU   4          ;8272 Status Register address
+FDCDAT  EQU   5          ;8272 Data Register address
+FDCDCK  EQU   6          ;DMA circuit address      (?label)
+CNTREG  EQU   7          ;Control Register address
+          ;Mask bytes
+EMOTON  EQU   8          ;Enable MOTON
+DMOTON  EQU   0F7H       ;Disable MOTON
+SETTC   EQU   1          ;Set TC
+RESTC   EQU   0FEH       ;Reset TC
+DRVMSK  EQU   3          ;Drive mask
+          ;8255 programming bytes
+MOD55   EQU   0BCH       ;Mode byte:
+          ;Port A input, mode 1
+          ;Port B output, mode 1
+          ;Port C input, (bits 6,7)
+SINTA   EQU   9          ;Set INTE A
+SINTB   EQU   5          ;Set INTE B
+          ;FDC command codes
+SPCFCM  EQU   3          ;Specify command
+SDSTCM  EQU   4          ;Sense Drive Status command
+WRITCM  EQU   5          ;Write Data command
+READCM  EQU   6          ;Read Data command
+RECLCM  EQU   7          ;Recalibrate command
+SISTCM  EQU   8          ;Sense Interrupt Status command
+WRDLCM  EQU   9          ;Write Deleted Data command
+RDIDCM  EQU   10         ;Read ID command
+RDDLCM  EQU   12         ;Read Deleted Data command
+
+FORMCM  EQU   13         ;Format a Track command
+SEEKCM  EQU   15         ;Seek command
+          ;FDC programming parameters
+FILLER  EQU   0E5H       ;Filler byte
+HLTND   EQU   14H        ;Head Load Time 40 ms / Non-DMA
+SRTHUT  EQU   09FH       ;Step Rate Time 14 ms
+          ;Head Unload Time 480 ms
+          ;Disk function codes
+SEEKFN  EQU   1          ;Seek
+FMATFN  EQU   2          ;Format a Track
+READFN  EQU   3          ;Read
+WRITFN  EQU   4          ;Write
+RDIDFN  EQU   5          ;Read ID
+          ;
+ENQ     EQU   5          ;ENQuiry
+ACK     EQU   6          ;ACKnowledgement
+SYN     EQU   16H        ;SYNchronous idle
+          ;
+          ;disk error codes used in ITM-DOS
+RLDERC  EQU   3          ;read lost data error code
+RCRCEC  EQU   4          ;read CRC error code
+RRNFEC  EQU   5          ;read record not found error code
+DLDTSC  EQU   6          ;read deleted data sector code
+WLDERC  EQU   11         ;write lost data error code
+WCRCEC  EQU   12         ;write CRC error code
+WRNFEC  EQU   13         ;write record not found err code
+WFLTEC  EQU   14         ;write fault error code
+WPRTEC  EQU   15         ;write protect error code
+          ;
+MOTON   MACRO
+          AND   DMOTON       ; printed glyph ambiguous (ANI/AND); Z80 mode -> AND
+          OUT   (CNTREG),A
+          OR    EMOTON
+          OUT   (CNTREG),A
+          ENDM
+          ;
+SETTCL  MACRO
+          OR    SETTC
+          OUT   (CNTREG),A
+          AND   RESTC
+          OUT   (CNTREG),A
+          ENDM
+          ;
+          .PHASE 0F8FFH
+INTJPR: DEFS  2          ;address of interrupt service routine
+          .DEPHASE
+          .PHASE 0F800H
+STATUS: DEFS  7          ;status field
+RETRY:  DEFS  1          ;retry count buffer
+FUNCT:  DEFS  1          ;disk function buffer
+DLDDAT: DEFS  1          ;Deleted Data flag
+MFM:    DEFS  1          ;MFM flag
+BPS:    DEFS  1          ;bytes/sector buffer
+DRIVE:  DEFS  1          ;drive number buffer
+TRACK:  DEFS  1          ;track number buffer
+
+          ; (data area continues; .PHASE 0F800H still in effect)
+HEAD:   DEFS  1          ;head address buffer
+SECTOR: DEFS  1          ;sector number buffer
+BPSC:   DEFS  1          ;bytes/sector code buffer
+EOT:    DEFS  1          ;end of track buffer
+GPL:    DEFS  1          ;gap 3 length
+DTL:    DEFS  1          ;data length
+NSEC:   DEFS  1          ;number of sectors
+FGPL:   DEFS  1          ;gap 3 length during format
+IDBF:   DEFS  5          ;ID field buffer
+NTRK:   DEFS  1          ;number of tracks
+CRMAP:  DEFS  1          ;Control Register map
+BCMAP:  DEFS  2          ;BC map
+HLMAP:  DEFS  2          ;HL map
+BUFAD:  DEFS  2          ;DMA address
+PTAB:   DEFS  18         ;skew sector table
+          DEFS  66         ;stack buffer
+STACK:
+          .DEPHASE
+START:
+          .PHASE 0
+          ;
+          DI
+          LD    SP,STACK
+          LD    A,MOD55
+          OUT   (CNT55),A
+          LD    A,SINTA
+          OUT   (CNT55),A
+          LD    A,SINTB
+          OUT   (CNT55),A
+          IM    2
+          LD    HL,INTSRV
+          LD    (INTJPR),HL
+          LD    HL,INTJPR
+          LD    A,H
+          LD    I,A
+          LD    A,EMOTON
+          LD    (CRMAP),A
+          OUT   (CNTREG),A
+          EI
+          LD    A,SYN
+          OUT   (PORTB),A
+          CALL  TIMER
+          LD    A,ENQ
+          CALL  TIMER
+SYNME1:   IN    A,(PORTA)
+          CP    ACK
+          JR    NZ,SYNME1
+          XOR   A
+          LD    HL,STATUS
+          LD    B,STACK-STATUS
+CLEAR:    LD    (HL),A
+          INC   HL
+          DJNZ  CLEAR
+          INC   A
+          LD    (SECTOR),A
+          LD    (NSEC),A
+
+          LD    (BPSC),A
+          LD    A,40H
+          LD    (MFM),A
+          LD    A,18
+          LD    (EOT),A
+          LD    A,0AH
+          LD    (GPL),A
+          LD    A,0CH
+          LD    (FGPL),A
+          LD    A,40
+          LD    (NTRK),A
+          LD    HL,0FF00H
+          LD    (BUFAD),HL
+          LD    A,SPCFCM
+          CALL  SETCMD
+          LD    A,SRTHUT
+          CALL  SETPRM
+          LD    A,HLTND
+          CALL  SETPRM
+          CALL  HOME
+          LD    A,1
+          LD    (DRIVE),A
+          CALL  HOME
+          ;
+          ;********************************************************
+          ;Disc Command Processor used by Disk Operating System
+          ;resident in MERITUM I
+          ; command codes:
+          ; 1 - define disk parameters
+          ; 2 - start disk rotation & sense drive status
+          ; 3 - recalibrate disk
+          ; 4 - move head (seek)
+          ; 5 - read sector
+          ; 6 - read & skip sector
+          ; 7 - write sector
+          ; 8 - write deleted data sector
+          ; 9 - format diskette
+          ; 10 - reserved for future reference
+          ; 11 - reserved for future reference
+          ; 12 - reserved for future reference
+          ; 13 - load CP/M 2.2 to disc computer
+          ; 14 - auto test
+          ; 15 - reset disk computer (not used yet)
+          ;********************************************************
+          ;
+INPCOM:   CALL  FROMER
+          CP    1
+          JR    C,INPCOM
+          CP    16
+          JR    NC,INPCOM
+          LD    B,A
+          CP    14
+          JR    NC,INPC1
+          CALL  TIMER
+          CALL  FROMER
+          CP    B
+
+          JR    NZ,INPCOM
+INPC1:    LD    DE,2
+          LD    HL,JPVTR-2
+NXTENT:   ADD   HL,DE          ;next entry point
+          DJNZ  NXTENT
+          LD    E,(HL)
+          INC   HL
+          LD    D,(HL)
+          PUSH  DE
+          RET
+          ;
+JPVTR:                       ;jump vector
+          DEFW  DEFD           ;define disk parameters
+          DEFW  SDRS           ;start disk rotation & sense drive status
+          DEFW  RECL           ;recalibrate disk
+          DEFW  MVHD           ;move head
+          DEFW  RDSC           ;read sector
+          DEFW  RDSK           ;read & skip sector
+          DEFW  WRSC           ;write sector
+          DEFW  WRDL           ;write deleted data sector
+          DEFW  FORM           ;format diskette
+          DEFW  REST           ;reserved for graphic
+          DEFW  REST           ;reserved for graphic
+          DEFW  REST           ;reserved for graphic
+          DEFW  LCPM           ;load CP/M 2.2 to disk computer
+          DEFW  TEST           ;auto test
+          DEFW  REST           ;reset disk computer
+          ;
+          ;********************************************************
+          ;Define disk parameters routine
+          ;input parameters from MERITUM:
+          ; 1 - MFM ( 0 - FM , 40H - MFM )
+          ; 2 - BPS number of bytes per sector
+          ; 3 - BPSC bytes/sector code
+          ; 4 - EOT last sector on track number
+          ; 5 - GPL gap 3 length for sector read/write
+          ; 6 - FGPL gap 3 length for format diskette
+          ; 7 - NTRK number of track
+          ;output status to MERITUM:
+          ; 1'st byte = 0 ok
+          ;          <> 0 any error occurs
+          ;********************************************************
+          ;
+DEFD:     CALL  FROMER
+          LD    (MFM),A
+          CALL  FROMER
+          LD    (BPS),A
+          CALL  FROMER
+          LD    (BPSC),A
+          CALL  FROMER
+          LD    (EOT),A
+          CALL  FROMER
+          LD    (GPL),A
+          CALL  FROMER
+          LD    (FGPL),A
+          CALL  FROMER
+          LD    (NTRK),A
+          JR    INPCOM
+          ;
+          ;******************************************************
+          ;Start disk rotation and sense drive status routine
+          ;input parameters from MERITUM:
+          ; 1'st byte  drive #
+          ;output status to MERITUM:
+          ; 1'st byte  b7-b0 = 0 drive is ready, write protect off
+          ;            b7 = 0 & b6-b0 <> 0 drive is not ready
+          ;            b7 = 1 & b6-b0 = 0 drive is ready, w.p. on
+          ;******************************************************
+          ;
+SDRS:     CALL  FROMER         ;input drive #
+          LD    (DRIVE),A
+          CALL  CHKRDY         ;check if drive ready
+          JR    NZ,SDR2
+          CALL  SDST
+SDR1:     CALL  TIMER          ;output status
+          JP    INPCOM
+SDR2:     LD    B,50
+SDR3:     CALL  DEL10          ;500 ms delay
+          DJNZ  SDR3
+          JR    SDR1
+          ;
+SDST:     LD    A,SDSTCM
+          CALL  SETCMD
+          LD    A,(DRIVE)
+          CALL  SETPRM
+SDST1:    IN    A,(FDCSTS)
+          AND   0C0H
+          CP    0C0H
+          JR    NZ,SDST1
+          IN    A,(FDCDAT)
+          BIT   6,A
+          JR    NZ,SDST2
+          XOR   A
+          RET
+SDST2:    LD    A,80H
+          RET
+          ;
+          ;******************************************************
+          ;Recalibrate disk routine.
+          ;input parameters from MERITUM:
+          ; 1'st byte  drive #
+          ;output status to MERITUM:
+          ; 1'st byte = 0 ok
+          ;          <> 0 any error occurs
+          ;******************************************************
+          ;
+RECL:     CALL  FROMER
+          LD    (DRIVE),A
+          CALL  HOME
+          CALL  TIMER
+          JP    INPCOM
+          ;
+          ;******************************************************
+          ;Seek procedure.
+          ;input parameters from MERITUM:
+          ; 1'st byte  drive #
+          ; 2'nd byte  track #
+          ;output status to MERITUM:
+          ; 1'st byte = 0 ok
+          ;          <> 0 any error occurs
+          ;******************************************************
+          ;
+MVHD:     CALL  FROMER
+          LD    (DRIVE),A
+          CALL  FROMER
+          LD    (TRACK),A
+          CALL  SEEK
+          CALL  TIMER
+          JP    INPCOM
+          ;
+          ;******************************************************
+          ;Read sector procedure.
+          ;input parameters from MERITUM:
+          ; 1'st byte  drive #
+          ; 2'nd byte  track #
+          ; 3'rd byte  sector #
+          ; 4'th byte number of sectors
+          ;output status to MERITUM:
+          ; 1'st byte = 0 ok
+          ;                3 lost data error
+          ;                4 CRC error
+          ;                5 record not found error
+          ;                6 deleted data sector
+          ;******************************************************
+          ;
+RDSC:     XOR   A
+          LD    (DLDDAT),A
+          CALL  DTS
+          CALL  RDSEC
+          PUSH  AF
+          LD    BC,PORTB
+          LD    HL,(BUFAD)
+NXTRDD:   IN    A,(PORTC)      ;input 8255 status
+          AND   1              ;INTE B = 1 ?
+          JR    Z,NXTRDD       ;try again if no
+          OUTI                 ;output data byte
+          JP    NZ,NXTRDD      ;repeat if any data remain
+          POP   AF
+GRDST:    OR    A
+          JR    NZ,RDER
+          LD    A,(STATUS+2)
+          CP    40H
+          JR    Z,SETDLT
+          XOR   A
+SRDST:    CALL  TIMER
+          JP    INPCOM
+SETDLT:   LD    A,DLDTSC
+          JR    SRDST
+RDER:     LD    A,(STATUS)
+          AND   0C0H
+          CP    0C0H
+          JR    Z,RDRNF
+          LD    A,(STATUS+1)
+          BIT   4,A
+          JR    NZ,RDLOST
+          BIT   5,A
+          JR    NZ,RDCRC
+RDRNF:    LD    A,RRNFEC
+          JR    SRDST
+RDLOST:   LD    A,RLDERC
+          JR    SRDST
+RDCRC:    LD    A,RCRCEC
+          JR    SRDST
+          ;
+DTS:      CALL  FROMER
+          LD    (DRIVE),A
+          CALL  FROMER
+          LD    (TRACK),A
+          CALL  FROMER
+          LD    (SECTOR),A
+          RET
+          ;
+          ;******************************************************
+          ;Read and skip sector procedure.
+          ;input parameters from MERITUM:
+          ; 1'st byte  drive #
+          ; 2'nd byte  track #
+          ; 3'rd byte  sector #
+          ;output status to MERITUM:
+          ; 1'st byte = 0 ok
+          ;          <> 0 any error occurs.
+          ;******************************************************
+          ;
+RDSK:     LD    A,0
+          LD    (DLDDAT),A
+          CALL  DTS
+          CALL  RDSEC
+          JR    GRDST
+          ;
+          ;******************************************************
+          ;Write sector and write deleted data sector procedures.
+          ;input parameters from MERITUM:
+          ; 1'st byte  drive #
+          ; 2'nd byte  track #
+          ; 3'rd byte  sector #
+          ; 4'th byte  number of sectors
+          ;output status to MERITUM:
+          ; 1'st byte = 0 ok
+          ;                11 lost data error
+          ;                12 CRC error
+          ;                13 record not found
+          ;                14 write fault error
+          ;                15 write protect error
+          ;******************************************************
+          ;
+WRSC:     XOR   A
+          LD    (DLDDAT),A
+          JR    WR
+WRDL:     LD    A,1
+          LD    (DLDDAT),A
+WR:       CALL  DTS
+          LD    BC,PORTA
+          LD    HL,(BUFAD)
+NXTWRD:   IN    A,(PORTC)      ;input 8255 status
+          AND   8              ;INTE A = 1 ?
+          JR    Z,NXTWRD       ;try again if no
+          INI                  ;input data byte
+          JP    NZ,NXTWRD      ;repeat if any data remain
+          CALL  WRSEC
+          OR    A
+          JR    NZ,WRER
+          XOR   A
+SWRST:    CALL  TIMER
+          JP    INPCOM
+WRER:     LD    A,(STATUS)
+          BIT   4,A
+          JR    NZ,WRFLT
+          AND   0C0H
+          CP    0C0H
+          JR    Z,WRRNF
+          LD    A,(STATUS+1)
+          BIT   4,A
+          JR    NZ,WRLOST
+          BIT   5,A
+          JR    NZ,WRCRC
+          BIT   1,A
+          JR    NZ,WRPROT
+WRRNF:    LD    A,WRNFEC
+          JR    SWRST
+WRFLT:    LD    A,WFLTEC
+          JR    SWRST
+WRLOST:   LD    A,WLDERC
+          JR    SWRST
+WRCRC:    LD    A,WCRCEC
+          JR    SWRST
+WRPROT:   LD    A,WPRTEC
+          JR    SWRST
+          ;
+          ;******************************************************
+          ;Format diskette routine.
+          ;input parameters from MERITUM:
+          ; 1'st byte  drive #
+          ;output status to MERITUM:
+          ; 1'st byte = 0 ok
+          ;          <> 0 any error occurs
+          ;******************************************************
+          ;
+FORM:     CALL  FROMER
+          LD    (DRIVE),A
+          CALL  FORMAT
+          CALL  TIMER
+          JP    INPCOM
+          ;
+          ;******************************************************
+          ;Test synchronization routine
+          ; result:
+          ;  output two bytes ACK to MERITUM
+          ;******************************************************
+          ;
+TEST:     LD    A,ACK
+          CALL  TIMER
+          CALL  TIMER
+REST:     JP    INPCOM
+          ;
+          ;******************************************************
+          ;Basic disk I/O routines used by Disk Command Processor
+          ;and CP/M 2.2 resident in disk computer
+          ;******************************************************
+          ;
+RDSEC:    CALL  READ
+          RET   Z
+          CALL  CHKRDY
+          RET   C
+          CALL  HOME
+          JP    READ
+          ;
+WRSEC:    CALL  WRITE
+          RET   Z
+          CALL  CHKRDY
+          RET   C
+          CALL  HOME
+          JP    WRITE
+          ;
+SEEK:     CALL  STRTDR         ;start disk rotation
+          DI
+          LD    A,(TRACK)
+          OR    A
+          JR    Z,SEE2         ;use recalibrate command
+          LD    A,SEEKCM       ;use seek command
+          CALL  SETCMD
+          LD    A,(DRIVE)
+          CALL  SETPRM
+          LD    A,SEEKFN
+          LD    (FUNCT),A
+          LD    A,(TRACK)
+SEE1:     CALL  SETPRM
+          CALL  FDINT
+          RET
+SEE2:     LD    A,RECLCM
+          CALL  SETCMD
+          LD    A,SEEKFN
+          LD    (FUNCT),A
+          LD    A,(DRIVE)
+          JR    SEE1
+RECLB:    RET
+          ;
+HOME:     CALL  STRTDR         ;start disk rotation
+          DI
+          PUSH  HL
+          PUSH  BC
+HOM1:     LD    A,RECLCM
+          CALL  SETCMD
+          LD    A,SEEKFN
+          LD    (FUNCT),A
+          LD    A,(DRIVE)
+          CALL  SETPRM
+          CALL  FDINT
+          JR    C,HOM1
+          PUSH  AF
+          LD    B,3
+HOM2:     CALL  DEL10          ;30 ms delay loop
+          DJNZ  HOM2
+          POP   AF
+          POP   BC
+          POP   HL
+          RET
+          ;
+SETCMD:   LD    B,A
+SETCM1:   IN    A,(FDCSTS)
+          AND   0C0H
+          CP    80H
+          JR    NZ,SETCM1
+          LD    A,B
+          OUT   (FDCDAT),A
+          RET
+          ;
+SETPRM:   LD    B,A
+SETPR1:   IN    A,(FDCSTS)
+          AND   0C0H
+          CP    80H
+          JR    NZ,SETPR1
+          LD    A,B
+          OUT   (FDCDAT),A
+          RET
+          ;
+DEL:      PUSH  AF
+          PUSH  BC
+          LD    B,10
+DEL1:     DJNZ  DEL1
+          POP   BC
+          POP   AF
+          RET
+          ;
+STRTDR:   PUSH  AF
+          IN    A,(PORTC)
+          BIT   6,A
+          JR    NZ,STRT1
+          LD    A,(CRMAP)
+          MOTON
+          POP   AF
+          RET
+STRT1:    LD    A,(CRMAP)
+          MOTON
+          PUSH  BC
+          LD    B,100
+STRT2:    CALL  DEL10          ;1000 ms delay
+          DJNZ  STRT2
+          POP   BC
+          POP   AF
+          RET
+          ;
+DEL10:    PUSH  AF
+          PUSH  BC
+          LD    BC,766
+DEL11:    DEC   BC
+          LD    A,B
+          OR    C
+          JR    NZ,DEL11
+          POP   BC
+          POP   AF
+          RET
+          ;
+CHKRDY:   PUSH  BC
+          PUSH  HL
+          DI
+          CALL  STRTDR
+          LD    A,RDIDCM
+          CALL  SETCMD
+          LD    A,RDIDFN
+          LD    (FUNCT),A
+          LD    A,(DRIVE)
+          CALL  SETPRM
+          CALL  FDINT
+          POP   HL
+          POP   BC
+          RET
+          ;
+READ:     LD    A,10
+          LD    (RETRY),A
+REA1:     PUSH  BC
+          PUSH  HL
+          CALL  SEEK
+          DI
+          LD    HL,FUNCT
+          LD    (HL),READFN
+          INC   HL
+          BIT   0,(HL)         ;read deleted data ?
+          JR    NZ,REA2        ;jump if yes
+          LD    A,READCM       ;no, normal read
+          JP    RDWR
+REA2:     LD    A,RDDLCM       ;read deleted data
+          JP    RDWR
+          ;
+WRITE:    LD    A,10
+          LD    (RETRY),A
+WRIT1:    PUSH  BC
+          PUSH  HL
+          CALL  SEEK
+          DI
+          LD    HL,FUNCT
+          LD    (HL),WRITFN
+          INC   HL
+          BIT   0,(HL)         ;write deleted data ?
+          JR    NZ,WRIT2       ;jump if yes
+          LD    A,WRITCM       ;no, normal write
+          JP    RDWR
+WRIT2:    LD    A,WRDLCM       ;write deleted data
+          ;
+RDWR:     INC   HL
+          OR    (HL)           ;command code in A
+          INC   HL
+          LD    B,(HL)         ;byte count in B
+          LD    C,FDCDCK       ;DMA circuit address in C
+          LD    (BCMAP),BC
+          CALL  SETCMD         ;set command code
+          INC   HL
+          LD    BC,700H+FDCDAT
+RDW1:     IN    A,(FDCSTS)
+          AND   0C0H
+          CP    80H
+          JR    NZ,RDW1
+          OUTI                 ;set parameters
+          JR    NZ,RDW1
+          LD    A,(HL)
+          LD    HL,(BUFAD)
+          CALL  SETPRM         ;set last parameter
+          EI
+          LD    A,(FUNCT)
+          CP    READFN
+          LD    A,(NSEC)
+          JR    Z,RDW4
+RDW2:     LD    BC,(BCMAP)
+WROUT:    OTIR
+          DEC   A
+          JR    NZ,RDW2
+          LD    A,(CRMAP)
+          SETTCL
+RDW3:     CALL  FDIN1
+          POP   HL
+          POP   BC
+          RET   Z
+          RET   C
+          JP    WRIT1
+RDW4:     LD    BC,(BCMAP)
+RDIN:     INIR
+          DEC   A
+          JR    NZ,RDW4
+          LD    A,(CRMAP)
+          SETTCL
+RDW5:     CALL  FDIN1
+          POP   HL
+          POP   BC
+          RET   Z
+          RET   C
+          JP    REA1
+          ;
+FORMAT:   PUSH  HL
+          PUSH  BC
+          PUSH  DE
+          CALL  STRTDR
+          LD    A,(EOT)
+          LD    DE,PTAB
+          LD    BC,18
+          LD    HL,PDD
+          CP    10
+          JR    NZ,FMATD
+          LD    HL,PSD
+FMATD:    LDIR
+          CALL  CHKRDY
+          JP    C,FMEND
+          LD    HL,IDBF
+          LD    (HL),0         ;track number
+          INC   HL
+          LD    (HL),0         ;head address
+          INC   HL
+          LD    A,(PTAB)
+          LD    (HL),A         ;sector number
+          INC   HL
+          LD    A,(BPSC)
+          LD    (HL),A         ;bytes/sector code
+          INC   HL
+          LD    (HL),0
+          XOR   A
+          LD    (TRACK),A      ;begin with track 0
+FMAT1:    CALL  SEEK
+          LD    A,10
+          LD    (RETRY),A
+FMAT2:    LD    HL,IDBF        ;set DMA address
+          LD    BC,400H+FDCDCK
+          LD    (BCMAP),BC
+          DI
+          LD    A,(MFM)
+          OR    FORMCM
+          CALL  SETCMD         ;set command code
+          LD    A,(DRIVE)
+          CALL  SETPRM         ;set drive number
+          LD    A,(BPSC)
+          CALL  SETPRM         ;set bytes/sector code
+          LD    A,(EOT)
+          CALL  SETPRM         ;set sectors/track number
+          LD    A,(FGPL)
+          CALL  SETPRM         ;set Gap 3 length
+          LD    A,FMATFN
+          LD    (FUNCT),A
+          LD    A,FILLER
+          CALL  SETPRM         ;set filler byte
+          LD    A,(EOT)
+          LD    D,A
+          EI
+FMAT3:    LD    BC,(BCMAP)
+FMOUT:    OTIR
+          LD    B,4
+          LD    (BCMAP),BC
+          LD    HL,IDBF+4
+          INC   (HL)
+          LD    B,0
+          LD    C,(HL)
+          LD    HL,PTAB
+          ADD   HL,BC
+          LD    A,(HL)
+          LD    (IDBF+2),A
+          LD    HL,IDBF
+          DEC   D
+          JR    Z,FMAT9
+          LD    (HLMAP),HL
+          LD    A,(BPS)
+          LD    BC,0
+          OR    A
+          JP    NZ,FMAT4
+          LD    H,1
+          JR    FMAT5
+FMAT4:    LD    H,0
+          JR    FMAT5
+FMAT5:    LD    L,A
+          ADD   HL,HL
+          LD    A,(MFM)
+          OR    A
+          JP    NZ,FMAT6
+          ADD   HL,HL
+          JR    FMAT7
+FMAT6:    ADD   HL,BC
+          JR    FMAT7
+FMAT7:    LD    BC,12
+          OR    A
+          SBC   HL,BC
+FMAT8:    DEC   HL
+          LD    A,H
+          OR    L
+          NOP
+          NOP
+          JP    NZ,FMAT8
+          LD    BC,(BCMAP)
+          LD    HL,(HLMAP)
+          JR    FMAT3
+FMAT9:    CALL  FDIN1
+          JR    C,FMEND
+          JP    NZ,FMAT2
+          LD    HL,NTRK
+          LD    A,(TRACK)
+          INC   A
+          CP    (HL)
+          JR    NC,FMAT10
+          LD    (TRACK),A
+          LD    (IDBF),A
+          LD    A,0
+          LD    (IDBF+4),A
+          LD    A,(PTAB)
+          LD    (IDBF+2),A
+          JP    FMAT1
+FMAT10:   XOR   A
+FMEND:    POP   DE
+          POP   BC
+          POP   HL
+          RET
+          ;
+PDD:      DEFB  11
+          DEFB  4
+          DEFB  15
+          DEFB  8
+          DEFB  1
+          DEFB  12
+          DEFB  5
+          DEFB  16
+          DEFB  9
+          DEFB  2
+          DEFB  13
+          DEFB  6
+          DEFB  17
+          DEFB  10
+          DEFB  3
+          DEFB  14
+          DEFB  7
+          DEFB  18
+          ;
+PSD:      DEFB  7
+          DEFB  4
+          DEFB  1
+          DEFB  8
+          DEFB  5
+          DEFB  2
+          DEFB  9
+          DEFB  6
+          DEFB  3
+          DEFB  0
+          DEFB  0
+          DEFB  0
+          DEFB  0
+          DEFB  0
+          DEFB  0
+          DEFB  0
+          DEFB  0
+          DEFB  0
+          ;
+FDINT:    EI
+FDIN1:    LD    A,(FUNCT)
+          BIT   7,A
+          JR    Z,FDIN1
+          DI
+          PUSH  AF
+          XOR   A
+          LD    (FUNCT),A
+          LD    A,(DRIVE)
+          LD    B,A
+          LD    HL,STATUS
+          POP   AF
+          RES   7,A
+          OR    A
+          JR    Z,EXIT3
+          CP    2
+          JR    C,SEEKST
+          CP    5
+          JR    C,RDWRST
+          JR    NZ,INVFUN
+          BIT   3,(HL)
+          JR    NZ,EXIT3
+          LD    A,H
+          OR    0C0H
+          CP    (HL)
+          JR    Z,EXIT3
+          JR    EXIT1
+RDWRST:   LD    A,B
+          CP    (HL)
+          JR    Z,EXIT1
+          OR    0C0H
+          CP    (HL)
+          JR    Z,EXIT3
+          LD    A,B
+          OR    48H
+          CP    (HL)
+          JR    Z,EXIT3
+          LD    HL,RETRY
+          DEC   (HL)
+          JR    Z,EXIT3
+EXIT2:    LD    A,1
+          OR    A
+          EI
+          RET
+EXIT1:    XOR   A
+          EI
+          RET
+INVFUN:
+EXIT3:    LD    A,1
+          OR    A
+          SCF
+          EI
+          RET
+SEEKST:   LD    A,B
+          OR    20H
+          CP    (HL)
+          JR    Z,EXIT1
+          JR    EXIT3
+          ;
+INTSRV:   PUSH  HL
+          PUSH  AF
+          LD    HL,STATUS
+INT1:     IN    A,(FDCSTS)
+          AND   0C0H
+          CP    80H
+          JR    Z,SINTST
+          CP    0C0H
+          JR    NZ,INT1
+INT2:     IN    A,(FDCDAT)
+          LD    (HL),A
+          INC   HL
+INT3:     IN    A,(FDCSTS)
+          AND   0C0H
+          CP    80H
+          JR    Z,INT4
+          CP    0C0H
+          JR    Z,INT2
+          JR    INT3
+INT4:     LD    HL,FUNCT
+          XOR   A
+          CP    (HL)
+          JR    Z,INT10
+          SET   7,(HL)
+          LD    A,(STATUS)
+          AND   40H
+          JR    NZ,INT5
+          POP   AF
+          POP   HL
+          RET
+INT5:     POP   AF
+          POP   HL
+          LD    (HLMAP),HL
+          LD    (BCMAP),BC
+          POP   HL             ;HL <- return address
+          PUSH  AF
+          LD    BC,WROUT
+          CALL  CMPR
+          JR    NZ,INT7
+          LD    HL,RDW3
+INT6:     POP   AF
+          JP    (HL)
+INT7:     LD    BC,RDIN
+          CALL  CMPR
+          JR    NZ,INT8
+          LD    HL,RDW5
+          JR    INT6
+INT8:     LD    BC,FMOUT
+          CALL  CMPR
+          JR    NZ,INT9
+          LD    HL,FMAT9
+          JR    INT6
+INT9:     POP   AF
+          PUSH  HL             ;store old return address
+          LD    HL,(HLMAP)     ;restore HL
+          LD    BC,(BCMAP)     ;restore BC
+          EI
+          RET
+INT10:    POP   AF
+          POP   HL
+          EI
+          RET
+          ;
+CMPR:     PUSH  HL
+          XOR   A
+          SBC   HL,BC
+          POP   HL
+          RET
+          ;
+SINTST:   IN    A,(FDCSTS)
+          AND   0C0H
+          CP    80H
+          JR    NZ,SINTST
+          LD    A,SISTCM
+          OUT   (FDCDAT),A
+SINT1:    IN    A,(FDCSTS)
+          AND   0C0H
+          CP    0C0H
+          JR    NZ,SINT1
+          IN    A,(FDCDAT)
+          LD    (HL),A
+          INC   HL
+          INC   HL
+          INC   HL
+          JP    INT3
+          ;
+LCPM:     LD    A,1
+          CALL  TIMER
+          ;
+TIMER:    EX    AF,AF'
+TIME1:    IN    A,(PORTC)
+          AND   1
+          JR    Z,TIME1
+          EX    AF,AF'
+          OUT   (PORTB),A
+          RET
+          ;
+FROMER:   IN    A,(PORTC)
+          AND   8
+          JR    Z,FROMER
+          IN    A,(PORTA)
+          RET
+          .DEPHASE
+END:
+          ;
+          END   START

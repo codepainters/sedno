@@ -1,1 +1,4 @@
-sedno-backups
+hw/sedno-backups
+__pycache__
+req
+
