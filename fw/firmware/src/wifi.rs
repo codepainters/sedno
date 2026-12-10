@@ -156,7 +156,9 @@ impl Manager {
                     }
                 }
                 Err(RecvTimeoutError::Timeout) => {}
-                Err(RecvTimeoutError::Disconnected) => {} // handles live as long as the server
+                // Outside setup mode no handle is kept (only setup mode's handlers hold
+                // one), and recv_timeout then returns at once: tick by sleeping instead.
+                Err(RecvTimeoutError::Disconnected) => std::thread::sleep(TICK),
             }
             self.keep_connected();
         }
