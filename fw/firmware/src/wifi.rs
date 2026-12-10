@@ -26,8 +26,12 @@ const TASK: Task = Task {
     core: Core::Core0,
 };
 
-/// Password for the AP during setup.
-const SETUP_PASSWORD: &str = "sedno";
+/// Password for the AP during setup. WPA2: 8 to 63 characters.
+const SETUP_PASSWORD: &str = "sedno-setup";
+const _: () = assert!(
+    SETUP_PASSWORD.len() >= 8 && SETUP_PASSWORD.len() <= 63,
+    "WPA2 needs an 8 to 63 character password"
+);
 
 /// The device's address in access point mode (and WiFi Setup Mode); the README and
 /// the setup page (web/src/components/Setup.svelte) give it to users. Set explicitly:
