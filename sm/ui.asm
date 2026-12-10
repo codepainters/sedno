@@ -354,7 +354,7 @@ s_url:          pstr "HTTPS://GITHUB.COM/CODEPAINTERS/SEDNO/"
 s_fw:           pstr "FW: "
 s_menu_ver:     pstr "SEDNO MENU V1.0"
 
-help_drives:    pstr "0-3 - WYBoR OBRAZU DLA DANeGO NAPeDU"
+help_drives:    pstr "0-3 - WYBoR OBRAZU DLA DANEGO NAPeDU"
                 pstr "R - RESET MERITUM   I - INFORMACJE"
 help_images:    pstr "A-J - WYBoR   SHIFT+A-J - TYLKO DO ODCZYTU  BREAK - POWRoT"
                 pstr "X - OPRozNIJ NAPeD   , . - POPRZEDNIA/NASTePNA STRONA"
