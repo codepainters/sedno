@@ -11,3 +11,6 @@ In this directory:
 * [DSKDSK_commands.md](DSKDSK_commands.md) - summary of the commands implemented by the disk controller, based on the DTR command description (section 4, *Rozkazy*), cross-checked against the firmware source and verified on real hardware.
 
 * [Sedno_commands.md](Sedno_commands.md) - custom commands added to the protocol for Sedno Menu to communicate with Sedno hardware (polling status, image selection, etc.)
+
+* [manual.en.md](manual.en.md) - user manual - English
+* [manual.pl.md](manual.pl.md) - user manual - Polish
