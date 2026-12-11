@@ -12,7 +12,7 @@ In this repo:
 
 * [hw](hw) - PCB and schematics in KiCad format
   * [Gerber files](hw/docs/sedno_jlcpcb.zip) - ready for PCB ordering at JLCPCB
-  * [interactive BOM](hw/docs/sedno_ibom.html) file
+  * [interactive BOM](hw/docs/sedno_ibom.html) file (download and open locally)
   * schematics as [color](hw/docs/sedno.pdf) and [b&w](hw/docs/sedno_bw.pdf) PDF
   * solder paste [stencil](hw/docs/sedno_f_paste.pdf)
 * [fw](fw) - Rust source code of the Sedno firmware (including web control interface)
